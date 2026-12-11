@@ -405,6 +405,41 @@ Bilgisayarımdaki main branch'e geçtim ve GitHub'daki güncel proje dosyaların
 
 Git status komutu ile projemin güncel olduğunu ve kaydedilmemiş değişiklik bulunmadığını kontrol ettim.
 
+## 11. Soru – İşlem Adımları Kontrol Listesi
+
+**AI'a Sorduğum Soru:**
+
+Kullanıcıların işlem rehberindeki tamamladıkları adımları işaretleyebilmesi ve kalan adımları takip edebilmesi sağlanacaktır. Tamamlanan adımlar localStorage kullanılarak saklanacaktır.
+
+**Yapay Zekânın Verdiği Cevap:**
+
+JavaScript kullanılarak işlem adımlarına kontrol kutuları eklenebilir. Kullanıcı bir adımı tamamladığında ilgili adımın üzeri çizilebilir ve yeşil renkle gösterilebilir.
+
+Tamamlanan adım sayısına göre ilerleme çubuğu ve tamamlanma yüzdesi hesaplanabilir. İşaretlenen adımlar localStorage kullanılarak tarayıcıda saklanabilir.
+
+**Bu Cevabı Nasıl Kullandım?**
+
+- app.js dosyasına işlem adımları kontrol listesi kodlarını ekledim.
+- Her işlem adımına kontrol kutusu ekledim.
+- Tamamlanan adımların üzerinin çizilmesini sağladım.
+- İlerleme çubuğu ve tamamlanma yüzdesi ekledim.
+- Tamamlanan ve kalan adım sayılarını gösterdim.
+- localStorage kullanarak ilerlemenin saklanmasını sağladım.
+- Özelliği tarayıcıda test ettim.
+- Değişiklikleri GitHub'a gönderdim.
+
+### Git ve GitHub İşlemleri
+
+- Kullanılan branch: feature/user-interaction
+- Tamamlanan Issue: #9
+- Oluşturulan Pull Request: #12
+- Değişiklikler main branch'i ile birleştirildi.
+- Yerel proje git pull komutuyla güncellendi.
+
+### Sonuç
+
+İşlem adımları kontrol listesi geliştirildi ve ana projeye aktarıldı. Kullanıcıların tamamladıkları ve kalan işlem adımlarını takip edebilmeleri sağlandı.
+
 ---
 
 ## 11 Aralık Çalışmasının Sonucu
@@ -417,9 +452,12 @@ Bu çalışma kapsamında:
 - İki farklı geliştirme branch'i oluşturuldu.
 - Arama ve filtreleme özelliği geliştirildi.
 - Favorilere ekleme özelliği oluşturuldu.
+- İşlem adımları kontrol listesi oluşturuldu.
+- İşlem ilerleme çubuğu ve tamamlanma yüzdesi eklendi.
+- Tamamlanan ve kalan adım sayıları gösterildi.
 - localStorage kullanıldı.
 - Commit, push ve pull işlemleri gerçekleştirildi.
-- İki farklı Pull Request oluşturuldu.
+- Üç farklı Pull Request oluşturuldu.
 - Geliştirme branch'leri main branch ile birleştirildi.
 - Projenin güncel sürümü bilgisayara indirildi.
 
@@ -433,6 +471,7 @@ Bu çalışma kapsamında:
 
 - #10 – Arama ve filtreleme özelliğinin geliştirilmesi.
 - #11 – Favorilere ekleme özelliğinin geliştirilmesi.
+- #12 – İşlem adımları kontrol listesinin geliştirilmesi.
 
 ### GitHub Proje Bağlantısı
 
