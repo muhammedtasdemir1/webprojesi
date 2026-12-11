@@ -405,6 +405,8 @@ Bilgisayarımdaki main branch'e geçtim ve GitHub'daki güncel proje dosyaların
 
 Git status komutu ile projemin güncel olduğunu ve kaydedilmemiş değişiklik bulunmadığını kontrol ettim.
 
+
+
 ## 11. Soru – İşlem Adımları Kontrol Listesi
 
 **AI'a Sorduğum Soru:**
@@ -442,6 +444,46 @@ Tamamlanan adım sayısına göre ilerleme çubuğu ve tamamlanma yüzdesi hesap
 
 ---
 
+## 12. Soru – Kategori Filtreleme Özelliği
+
+**AI'a Sorduğum Soru:**
+
+Kullanıcıların işlemleri eğitim, sağlık, resmî işlemler ve diğer kategorilere göre filtreleyebilmesi nasıl sağlanabilir?
+
+**Yapay Zekânın Verdiği Cevap:**
+
+Mevcut kategori filtreleme sistemi korunarak data.js dosyasına yeni kategoriler eklenebilir.
+
+Sağlık kategorisine MHRS hastane randevusu alma rehberi, diğer kategorisine ise PTT kargo takip rehberi eklenebilir.
+
+Seçilen kategoriye ait rehberlerin ekranda gösterilmesi ve kategori sayaçlarının güncellenmesi sağlanabilir.
+
+**Bu Cevabı Nasıl Kullandım?**
+
+- data.js dosyasını güncelledim.
+- Sağlık kategorisini ekledim.
+- Diğer kategorisini ekledim.
+- Resmî işlemler kategorisini düzenledim.
+- MHRS hastane randevusu alma rehberini ekledim.
+- PTT kargo takip rehberini ekledim.
+- Toplam rehber sayısını 8'e çıkardım.
+- Yeni kategorileri tarayıcıda test ettim.
+- Mevcut site tasarımını korudum.
+
+### Git ve GitHub İşlemleri
+
+- Kullanılan branch: feature/search-filter
+- İlgili Issue: #7
+- Oluşturulan Pull Request: #13
+- Değişiklikler main branch'i ile birleştirildi.
+- Yerel proje git pull komutuyla güncellendi.
+
+### Sonuç
+
+Kategori filtreleme özelliği geliştirildi. Kullanıcıların seçtikleri kategoriye ait rehberleri görüntüleyebilmeleri sağlandı.
+
+---
+
 ## 11 Aralık Çalışmasının Sonucu
 
 Bu çalışma kapsamında:
@@ -455,9 +497,13 @@ Bu çalışma kapsamında:
 - İşlem adımları kontrol listesi oluşturuldu.
 - İşlem ilerleme çubuğu ve tamamlanma yüzdesi eklendi.
 - Tamamlanan ve kalan adım sayıları gösterildi.
+- Kategori filtreleme özelliği geliştirildi.
+- Sağlık ve Diğer kategorileri eklendi.
+- MHRS ve PTT kargo takip rehberleri eklendi.
+- Toplam rehber sayısı 8'e çıkarıldı.
 - localStorage kullanıldı.
 - Commit, push ve pull işlemleri gerçekleştirildi.
-- Üç farklı Pull Request oluşturuldu.
+- Dört farklı Pull Request oluşturuldu.
 - Geliştirme branch'leri main branch ile birleştirildi.
 - Projenin güncel sürümü bilgisayara indirildi.
 
@@ -472,6 +518,7 @@ Bu çalışma kapsamında:
 - #10 – Arama ve filtreleme özelliğinin geliştirilmesi.
 - #11 – Favorilere ekleme özelliğinin geliştirilmesi.
 - #12 – İşlem adımları kontrol listesinin geliştirilmesi.
+- #13 – Kategori filtreleme özelliğinin geliştirilmesi.
 
 ### GitHub Proje Bağlantısı
 
