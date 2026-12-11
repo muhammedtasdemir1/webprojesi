@@ -337,12 +337,131 @@ const GUIDES_DATA = [
     }
   }
 ];
+GUIDES_DATA.push({
+  id: "mhrs-randevu",
+  title: "MHRS Hastane Randevusu Alma",
+  category: "saglik",
+  categoryLabel: "Sağlık",
+  icon: "fa-heartbeat",
+  badge: "Sağlık İşlemi",
+  estimatedTime: "5-10 Dakika",
+  cost: "Ücretsiz",
+  shortDesc: "MHRS üzerinden hastane ve doktor randevusu alma rehberi.",
 
+  whoCanApply: [
+    "MHRS sisteminden yararlanabilen kişiler"
+  ],
+
+  requiredDocuments: [
+    {
+      id: "doc-1",
+      name: "T.C. Kimlik Numarası",
+      note: "Sisteme giriş için"
+    },
+    {
+      id: "doc-2",
+      name: "MHRS veya e-Devlet Giriş Bilgileri",
+      note: "Hesabınıza giriş yapmak için"
+    }
+  ],
+
+  steps: [
+    {
+      stepNumber: 1,
+      title: "MHRS Sistemine Giriş Yapın",
+      desc: "mhrs.gov.tr adresine girerek hesabınızla oturum açın."
+    },
+    {
+      stepNumber: 2,
+      title: "Hastane ve Klinik Seçin",
+      desc: "İl, ilçe, hastane ve ilgili klinik seçeneklerini belirleyin."
+    },
+    {
+      stepNumber: 3,
+      title: "Doktor ve Randevu Saati Seçin",
+      desc: "Uygun doktor ve randevu saatlerinden birini seçin."
+    },
+    {
+      stepNumber: 4,
+      title: "Randevunuzu Oluşturun",
+      desc: "Bilgilerinizi kontrol ederek randevunuzu oluşturun."
+    },
+    {
+      stepNumber: 5,
+      title: "Randevunuzu Takip Edin",
+      desc: "Randevularım bölümünden randevunuzu ve varsa onay gerekliliklerini kontrol edin."
+    }
+  ],
+
+  officialSource: {
+    title: "Merkezi Hekim Randevu Sistemi",
+    url: "https://www.mhrs.gov.tr/",
+    platformName: "T.C. Sağlık Bakanlığı",
+    isGovernmentVerified: true
+  }
+});
+GUIDES_DATA.push({
+  id: "ptt-kargo-takip",
+  title: "PTT Kargo Takip İşlemleri",
+  category: "diger",
+  categoryLabel: "Diğer",
+  icon: "fa-box",
+  badge: "Günlük İşlem",
+  estimatedTime: "2-5 Dakika",
+  cost: "Ücretsiz",
+  shortDesc: "PTT üzerinden gönderilen kargoların durumunu sorgulama rehberi.",
+
+  whoCanApply: [
+    "Kargo göndericileri",
+    "Kargo alıcıları",
+    "Gönderi takip numarası bulunan kişiler"
+  ],
+
+  requiredDocuments: [
+    {
+      id: "doc-1",
+      name: "Kargo Takip Numarası",
+      note: "Gönderinizi sorgulamak için gereklidir."
+    }
+  ],
+
+  steps: [
+    {
+      stepNumber: 1,
+      title: "PTT Gönderi Takip Sayfasını Açın",
+      desc: "PTT'nin resmi gönderi takip sayfasına giriş yapın."
+    },
+    {
+      stepNumber: 2,
+      title: "Takip Numaranızı Girin",
+      desc: "Kargonuzun barkod veya takip numarasını ilgili alana yazın."
+    },
+    {
+      stepNumber: 3,
+      title: "Gönderinizi Sorgulayın",
+      desc: "Sorgulama işlemini başlatarak kargonuzun durumunu görüntüleyin."
+    },
+    {
+      stepNumber: 4,
+      title: "Teslimat Durumunu Kontrol Edin",
+      desc: "Kargonuzun son işlem ve teslimat bilgilerini inceleyin."
+    }
+  ],
+
+  officialSource: {
+    title: "PTT Gönderi Takip Sistemi",
+    url: "https://gonderitakip.ptt.gov.tr/",
+    platformName: "PTT",
+    isGovernmentVerified: true
+  }
+});
 // Kategori tanımları ve meta bilgileri
 const CATEGORIES = [
   { id: "all", label: "Tüm Rehberler", icon: "fa-layer-group" },
   { id: "egitim", label: "Eğitim & Öğrenci", icon: "fa-graduation-cap" },
-  { id: "kamu", label: "Kamu & E-Devlet", icon: "fa-landmark" },
+  { id: "saglik", label: "Sağlık", icon: "fa-heartbeat" },
+  { id: "kamu", label: "Resmî İşlemler & E-Devlet", icon: "fa-landmark" },
   { id: "kariyer", label: "Kariyer & İstihdam", icon: "fa-briefcase" },
-  { id: "seyahat", label: "Seyahat & Kimlik", icon: "fa-passport" }
+  { id: "seyahat", label: "Seyahat & Kimlik", icon: "fa-passport" },
+  { id: "diger", label: "Diğer", icon: "fa-ellipsis-h" }
 ];
