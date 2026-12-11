@@ -844,3 +844,145 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
 });
+// --- Favorilere Ekleme Sistemi ---
+document.addEventListener("DOMContentLoaded", () => {
+
+  const favoritesBtn = document.getElementById("favoritesBtn");
+  const favoritesCount = document.getElementById("favoritesCount");
+  const guidesGrid = document.getElementById("guidesGrid");
+
+  let favorites = [];
+  let showOnlyFavorites = false;
+
+  try {
+    favorites = JSON.parse(
+      localStorage.getItem("islem_rehberi_favorites") || "[]"
+    );
+  } catch (error) {
+    favorites = [];
+  }
+
+  // Favorileri kaydet
+  function saveFavorites() {
+    localStorage.setItem(
+      "islem_rehberi_favorites",
+      JSON.stringify(favorites)
+    );
+
+    updateFavorites();
+  }
+
+  // Favori butonlarını güncelle
+  function updateFavorites() {
+
+    favoritesCount.textContent = favorites.length;
+
+    favoritesBtn.style.color =
+      showOnlyFavorites ? "#ef4444" : "";
+
+    const cards = guidesGrid.querySelectorAll(".guide-card");
+
+    cards.forEach(card => {
+
+      const guideId = card.getAttribute("data-id");
+
+      const isFavorite = favorites.includes(guideId);
+
+      let button = card.querySelector(".favorite-button");
+
+      if (!button) {
+
+        button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "favorite-button";
+
+        button.style.cssText = `
+          background: transparent;
+          border: 1px solid #64748b;
+          border-radius: 8px;
+          padding: 10px;
+          cursor: pointer;
+          font-size: 16px;
+          margin-left: 8px;
+        `;
+
+        button.addEventListener("click", event => {
+
+          event.preventDefault();
+          event.stopPropagation();
+
+          if (favorites.includes(guideId)) {
+
+            favorites = favorites.filter(
+              id => id !== guideId
+            );
+
+          } else {
+
+            favorites.push(guideId);
+
+          }
+
+          saveFavorites();
+
+        });
+
+        card.querySelector(".guide-card-footer")
+          .appendChild(button);
+      }
+
+      button.innerHTML = isFavorite
+        ? '<i class="fa-solid fa-heart"></i>'
+        : '<i class="fa-regular fa-heart"></i>';
+
+      button.style.color = isFavorite
+        ? "#ef4444"
+        : "#94a3b8";
+
+      button.title = isFavorite
+        ? "Favorilerden çıkar"
+        : "Favorilere ekle";
+
+      button.setAttribute("aria-label", button.title);
+      button.setAttribute("aria-pressed", String(isFavorite));
+
+      card.style.display =
+        showOnlyFavorites && !isFavorite
+          ? "none"
+          : "";
+
+    });
+
+    const visibleCount = [...cards].filter(
+      card => card.style.display !== "none"
+    ).length;
+
+    document.getElementById("resultsCount").textContent =
+      showOnlyFavorites
+        ? `${visibleCount} favori rehber listeleniyor`
+        : `${cards.length} rehber listeleniyor`;
+
+  }
+
+  // Favorilerim butonu
+  favoritesBtn.addEventListener("click", () => {
+
+    showOnlyFavorites = !showOnlyFavorites;
+
+    updateFavorites();
+
+  });
+
+  // Arama ve kategori değişikliklerini takip et
+  const observer = new MutationObserver(() => {
+    updateFavorites();
+  });
+
+  observer.observe(guidesGrid, {
+    childList: true
+  });
+
+  updateFavorites();
+
+});
