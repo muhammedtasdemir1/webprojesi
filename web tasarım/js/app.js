@@ -974,7 +974,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   });
 
-  // Arama ve kategori değişikliklerini takip et
+    // Arama ve kategori değişikliklerini takip et
   const observer = new MutationObserver(() => {
     updateFavorites();
   });
@@ -984,5 +984,294 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   updateFavorites();
+
+});
+// ==========================================
+// İŞLEM ADIMLARI KONTROL LİSTESİ
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const timeline = document.getElementById("modalStepsTimeline");
+
+  if (!timeline) return;
+
+  const STORAGE_KEY = "islem_rehberi_checked_steps";
+
+  let checkedSteps = {};
+
+  try {
+    checkedSteps = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "{}"
+    ) || {};
+  } catch (error) {
+    checkedSteps = {};
+  }
+
+  // İlerleme alanı
+  const progressContainer = document.createElement("div");
+
+  progressContainer.style.cssText = `
+    margin-bottom: 24px;
+    padding: 16px;
+    border: 1px solid #64748b;
+    border-radius: 12px;
+  `;
+
+  progressContainer.innerHTML = `
+    <div style="
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    ">
+      <strong>İşlem İlerlemesi</strong>
+      <strong id="stepProgressPercent">%0</strong>
+    </div>
+
+    <div style="
+      height: 10px;
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      overflow: hidden;
+    ">
+      <div id="stepProgressBar" style="
+        width: 0%;
+        height: 100%;
+        background: #22c55e;
+        border-radius: 10px;
+        transition: width 0.3s ease;
+      "></div>
+    </div>
+
+    <div id="stepProgressText" style="
+      margin-top: 12px;
+      font-size: 14px;
+    ">
+      Henüz hiçbir adım tamamlanmadı.
+    </div>
+  `;
+
+  timeline.before(progressContainer);
+
+  const progressBar = document.getElementById(
+    "stepProgressBar"
+  );
+
+  const progressPercent = document.getElementById(
+    "stepProgressPercent"
+  );
+
+  const progressText = document.getElementById(
+    "stepProgressText"
+  );
+
+  // İşaretlemeleri kaydet
+  function saveSteps() {
+
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(checkedSteps)
+      );
+    } catch (error) {
+      console.error("İşlem adımları kaydedilemedi.");
+    }
+
+  }
+
+  // İlerleme durumunu güncelle
+  function updateStepProgress(guide) {
+
+    const total = guide.steps.length;
+
+    const completed = guide.steps.filter(
+      (step, index) => {
+        const key = `${guide.id}_${index}`;
+        return checkedSteps[key] === true;
+      }
+    ).length;
+
+    const remaining = total - completed;
+
+    const percentage = total > 0
+      ? Math.round((completed / total) * 100)
+      : 0;
+
+    progressBar.style.width = `${percentage}%`;
+
+    progressPercent.textContent = `%${percentage}`;
+
+    progressText.textContent =
+      `${completed} / ${total} adım tamamlandı. ` +
+      `${remaining} adım kaldı.`;
+
+    if (total > 0 && completed === total) {
+
+      progressText.textContent =
+        "Tebrikler! Tüm işlem adımlarını tamamladınız.";
+
+      progressText.style.color = "#22c55e";
+
+    } else {
+
+      progressText.style.color = "";
+
+    }
+
+  }
+
+  // Tamamlanan adımın görünümünü değiştir
+  function updateStepStyle(stepElement, checked) {
+
+    const heading = stepElement.querySelector(
+      ".step-heading"
+    );
+
+    const marker = stepElement.querySelector(
+      ".step-marker"
+    );
+
+    if (heading) {
+
+      heading.style.textDecoration =
+        checked ? "line-through" : "";
+
+      heading.style.color =
+        checked ? "#22c55e" : "";
+
+    }
+
+    if (marker) {
+
+      if (!marker.dataset.originalText) {
+        marker.dataset.originalText =
+          marker.textContent.trim();
+      }
+
+      marker.style.background =
+        checked ? "#22c55e" : "";
+
+      marker.style.color =
+        checked ? "#ffffff" : "";
+
+      marker.textContent =
+        checked ? "✓" : marker.dataset.originalText;
+
+    }
+
+  }
+
+  // İşlem adımlarına kontrol kutusu ekle
+  function initializeStepChecklist() {
+
+    const guideId = window.location.hash.substring(1);
+
+    const guide = GUIDES_DATA.find(
+      item => item.id === guideId
+    );
+
+    if (!guide) return;
+
+    const stepElements = timeline.querySelectorAll(
+      ".timeline-step"
+    );
+
+    stepElements.forEach((stepElement, index) => {
+
+      if (stepElement.querySelector(".step-checkbox")) {
+        return;
+      }
+
+      const content = stepElement.querySelector(
+        ".step-content"
+      );
+
+      if (!content) return;
+
+      const key = `${guide.id}_${index}`;
+
+      const checked = checkedSteps[key] === true;
+
+      const label = document.createElement("label");
+
+      label.style.cssText = `
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+        cursor: pointer;
+        font-size: 14px;
+      `;
+
+      const checkbox = document.createElement("input");
+
+      checkbox.type = "checkbox";
+      checkbox.className = "step-checkbox";
+      checkbox.checked = checked;
+
+      checkbox.style.cssText = `
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+        accent-color: #22c55e;
+      `;
+
+      const labelText = document.createElement("span");
+
+      labelText.textContent = checked
+        ? "Adım tamamlandı"
+        : "Bu adımı tamamladım";
+
+      label.appendChild(checkbox);
+      label.appendChild(labelText);
+
+      content.appendChild(label);
+
+      updateStepStyle(stepElement, checked);
+
+      checkbox.addEventListener("change", () => {
+
+        checkedSteps[key] = checkbox.checked;
+
+        labelText.textContent = checkbox.checked
+          ? "Adım tamamlandı"
+          : "Bu adımı tamamladım";
+
+        saveSteps();
+
+        updateStepStyle(
+          stepElement,
+          checkbox.checked
+        );
+
+        updateStepProgress(guide);
+
+      });
+
+    });
+
+    updateStepProgress(guide);
+
+  }
+
+  // Rehber değişikliklerini takip et
+  const stepObserver = new MutationObserver(() => {
+
+    initializeStepChecklist();
+
+  });
+
+  stepObserver.observe(timeline, {
+    childList: true
+  });
+
+  window.addEventListener(
+    "hashchange",
+    initializeStepChecklist
+  );
+
+  initializeStepChecklist();
 
 });
